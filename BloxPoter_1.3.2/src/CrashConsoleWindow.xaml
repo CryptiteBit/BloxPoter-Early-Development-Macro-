@@ -1,0 +1,33 @@
+<Window x:Class="BloxPoter.CrashConsoleWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="BloxPoter - Crash Console" Height="520" Width="760"
+        Background="#0A0A0A" WindowStartupLocation="CenterScreen">
+    <Grid Margin="0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="60"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#151515" BorderBrush="#2B2B2B" BorderThickness="0,0,0,1">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0,0,0">
+                <TextBlock Text="BloxPoter crashed" Foreground="#E2233B" FontFamily="Consolas" FontSize="15" FontWeight="Bold"/>
+            </StackPanel>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" Margin="16" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+            <TextBlock x:Name="ConsoleText" Text="" Foreground="#39F58A" FontFamily="Consolas" FontSize="12"
+                       TextWrapping="NoWrap" Background="#050505"/>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,16,0">
+            <Button x:Name="CopyButton" Content="Copy to clipboard" Width="150" Height="34" Margin="0,0,10,0"
+                    Background="#1B1B1B" Foreground="#EDEDED" BorderBrush="#2B2B2B" BorderThickness="1"
+                    FontFamily="Consolas" FontWeight="Bold" Click="Copy_Click"/>
+            <Button x:Name="CloseButton" Content="Close BloxPoter" Width="150" Height="34"
+                    Background="#E2233B" Foreground="#0A0A0A" BorderThickness="0"
+                    FontFamily="Consolas" FontWeight="Bold" Click="Close_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
